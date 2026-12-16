@@ -1,4 +1,5 @@
 require('dotenv').config();
+if (process.env.DEV_MODE === '1' || !process.env.DB_HOST || !process.env.DB_NAME) { console.log('No database config (or DEV_MODE=1): running from data.json'); return require('./dev-server') }
 const path = require('path'), fs = require('fs');
 const express = require('express'), session = require('express-session'), bcrypt = require('bcryptjs'), mysql = require('mysql2/promise');
 const db = mysql.createPool({ host: process.env.DB_HOST, user: process.env.DB_USER, password: process.env.DB_PASSWORD, database: process.env.DB_NAME, port: process.env.DB_PORT, dateStrings: true });

@@ -1,0 +1,179 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "demo@petproject.app",
+      "password": "password123",
+      "display_name": "John Doe",
+      "first_name": "John",
+      "last_name": "Doe",
+      "avatar_url": null,
+      "main_color": "#DCCBFF",
+      "accent_color": "#FFE9BD",
+      "theme_mode": "light",
+      "receive_messages": 1,
+      "notifications": 1
+    }
+  ],
+  "pets": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "name": "Pidgey",
+      "species": "Cat",
+      "color": "#8A3FD1",
+      "photo_url": null,
+      "traits": [
+        "Likes caves",
+        "Temperamental",
+        "Food motivated"
+      ]
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "name": "Evie",
+      "species": "Dog",
+      "color": "#C2610C",
+      "photo_url": null,
+      "traits": [
+        "Good with people and other dogs",
+        "Chases cats",
+        "Pees when shes excited"
+      ]
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "name": "Sesame",
+      "species": "Dog",
+      "color": "#2E8B3A",
+      "photo_url": null,
+      "traits": [
+        "Hates eating",
+        "Chases squirrels"
+      ]
+    }
+  ],
+  "lists": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "title": "Dog sitter",
+      "main_color": "#BFE3FF",
+      "accent_color": "#FFE0C2",
+      "theme_mode": "light",
+      "conversation": {
+        "guest_name": "Sam"
+      }
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "title": "Cat sit neighbor",
+      "main_color": "#4F46E5",
+      "accent_color": "#F59E0B",
+      "theme_mode": "light",
+      "conversation": null
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "title": "Packing",
+      "main_color": "#4F46E5",
+      "accent_color": "#F59E0B",
+      "theme_mode": "light",
+      "conversation": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "list_id": 1,
+      "pet_id": 3,
+      "title": "Breakfast",
+      "additional_info": "1 cup dry food\n1/4 can wet food",
+      "scheduled_at": "2026-12-16 07:00:00",
+      "is_urgent": 0,
+      "is_completed": 0,
+      "sort_order": 0
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "list_id": 1,
+      "pet_id": 2,
+      "title": "Morning Medication",
+      "additional_info": "Apoquel with food",
+      "scheduled_at": "2026-12-16 07:00:00",
+      "is_urgent": 1,
+      "is_completed": 0,
+      "sort_order": 1
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "list_id": 1,
+      "pet_id": 2,
+      "title": "Morning Walk",
+      "additional_info": "Often chases squirrels; keep leash secure",
+      "scheduled_at": "2026-12-16 08:00:00",
+      "is_urgent": 0,
+      "is_completed": 0,
+      "sort_order": 2
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "list_id": 1,
+      "pet_id": 1,
+      "title": "Clean Litter Box",
+      "additional_info": "Scoop litter and dispose of waste",
+      "scheduled_at": "2026-12-16 09:00:00",
+      "is_urgent": 0,
+      "is_completed": 0,
+      "sort_order": 3
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "list_id": 1,
+      "pet_id": 3,
+      "title": "Playtime",
+      "additional_info": "Loves fetch and tug-of-war",
+      "scheduled_at": "2026-12-16 10:00:00",
+      "is_urgent": 0,
+      "is_completed": 0,
+      "sort_order": 4
+    },
+    {
+      "id": 6,
+      "user_id": 1,
+      "list_id": 1,
+      "pet_id": 2,
+      "title": "Dinner",
+      "additional_info": "1/4 cup dry food",
+      "scheduled_at": "2026-12-16 18:00:00",
+      "is_urgent": 0,
+      "is_completed": 0,
+      "sort_order": 5
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "list_id": 1,
+      "sender_type": "user",
+      "body": "Thanks for watching the pups! Keys are under the mat.",
+      "sent_at": "2026-12-15 09:00:00"
+    },
+    {
+      "id": 2,
+      "list_id": 1,
+      "sender_type": "guest",
+      "body": "Happy to! Any rules for Evie and treats?",
+      "sent_at": "2026-12-15 09:05:00"
+    }
+  ]
+}

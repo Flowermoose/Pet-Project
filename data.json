@@ -97,7 +97,8 @@
       "scheduled_at": "2026-12-16 07:00:00",
       "is_urgent": 0,
       "is_completed": 0,
-      "sort_order": 0
+      "sort_order": 0,
+      "completed_at": null
     },
     {
       "id": 2,
@@ -109,7 +110,8 @@
       "scheduled_at": "2026-12-16 07:00:00",
       "is_urgent": 1,
       "is_completed": 0,
-      "sort_order": 1
+      "sort_order": 1,
+      "completed_at": null
     },
     {
       "id": 3,
@@ -120,8 +122,9 @@
       "additional_info": "Often chases squirrels; keep leash secure",
       "scheduled_at": "2026-12-16 08:00:00",
       "is_urgent": 0,
-      "is_completed": 0,
-      "sort_order": 2
+      "is_completed": 1,
+      "sort_order": 2,
+      "completed_at": "2026-12-16T19:34:18.296Z"
     },
     {
       "id": 4,
@@ -132,8 +135,9 @@
       "additional_info": "Scoop litter and dispose of waste",
       "scheduled_at": "2026-12-16 09:00:00",
       "is_urgent": 0,
-      "is_completed": 0,
-      "sort_order": 3
+      "is_completed": 1,
+      "sort_order": 3,
+      "completed_at": "2026-12-16T19:34:18.817Z"
     },
     {
       "id": 5,
@@ -144,8 +148,9 @@
       "additional_info": "Loves fetch and tug-of-war",
       "scheduled_at": "2026-12-16 10:00:00",
       "is_urgent": 0,
-      "is_completed": 0,
-      "sort_order": 4
+      "is_completed": 1,
+      "sort_order": 4,
+      "completed_at": "2026-12-16T19:34:19.288Z"
     },
     {
       "id": 6,

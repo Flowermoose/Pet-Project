@@ -1,0 +1,14 @@
+# Build output
+dist/
+build/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local environment settings
+.env
+
+# Editor and OS files
+.DS_Store
+.vscode/

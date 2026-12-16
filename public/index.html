@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pet Project</title>
+  <style>
+    :root {
+      --bg: #DCCBFF;
+      --ac: #FFE9BD;
+      --fg: #1f1b24;
+      --card: #fff
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #222;
+      font: 16px Inter, system-ui, sans-serif
+    }
+
+    #app {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: auto;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 14px 14px 96px;
+      position: relative
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 500;
+      margin: 6px 0 14px
+    }
+
+    .back {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 12px;
+      left: max(12px, calc(50% - 203px));
+      display: flex;
+      gap: 26px;
+      background: var(--ac);
+      color: #222;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-weight: 600
+    }
+
+    .nav .on {
+      color: #5b5bf0
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 12px;
+      right: max(12px, calc(50% - 203px));
+      background: var(--ac);
+      color: #222;
+      border: 0;
+      border-radius: 18px;
+      padding: 12px 22px;
+      font: 600 18px inherit;
+      display: block
+    }
+
+    .fab+.fab {
+      right: max(100px, calc(50% - 115px))
+    }
+
+    button.btn {
+      background: var(--ac);
+      color: #222;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-weight: 600;
+      font-size: 16px
+    }
+
+    .av {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--c, #ccc);
+      overflow: hidden
+    }
+
+    .av img {
+      width: 88%;
+      height: 88%;
+      object-fit: cover;
+      border-radius: 50%
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 18px;
+      margin-top: 40px;
+      text-align: center;
+      font-weight: 700
+    }
+
+    .tile {
+      background: #fff;
+      border-radius: 34px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      overflow: hidden;
+      margin-bottom: 8px
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #ddd;
+      font-size: 20px
+    }
+
+    .chat-btn {
+      background: var(--ac);
+      color: #222;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 18px
+    }
+
+    .bar {
+      display: flex;
+      margin-bottom: 8px
+    }
+
+    .bar a {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 0;
+      background: var(--card);
+      border: 1px solid #0001
+    }
+
+    .bar a.on {
+      outline: 3px solid var(--ac);
+      outline-offset: -3px
+    }
+
+    .bar span {
+      display: block;
+      font-size: 30px
+    }
+
+    .lay {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start
+    }
+
+    .side {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .side .av {
+      border: 3px solid transparent
+    }
+
+    .side .on {
+      box-shadow: 0 0 0 3px var(--fg)
+    }
+
+    .tasks {
+      flex: 1
+    }
+
+    .task {
+      background: var(--card);
+      color: var(--fg);
+      padding: 12px;
+      border-bottom: 1px solid #0002;
+      display: grid;
+      grid-template-columns: 30px 1fr 40px;
+      gap: 4px 10px;
+      min-height: 92px
+    }
+
+    .task b {
+      font-weight: 500;
+      align-self: center
+    }
+
+    .ic {
+      font-size: 30px;
+      text-align: right
+    }
+
+    .chk {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 0;
+      background: #ddd;
+      color: #fff;
+      font-size: 18px;
+      padding: 0
+    }
+
+    .chk.on {
+      background: #08d934
+    }
+
+    .info {
+      grid-column: 2/3;
+      font-size: 14px
+    }
+
+    .task>a {
+      grid-column: 2/4;
+      text-align: right;
+      font-size: 12px;
+      color: #2a78d8;
+      align-self: end
+    }
+
+    .done b {
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .bubble {
+      padding: 16px;
+      border-radius: 24px;
+      max-width: 75%;
+      min-height: 50px;
+      word-break: break-word;
+      color: #222
+    }
+
+    .m {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+      align-items: flex-start
+    }
+
+    .m.me {
+      flex-direction: row-reverse
+    }
+
+    .m .bubble {
+      background: #fff
+    }
+
+    .m.me .bubble {
+      background: var(--ac)
+    }
+
+    .send {
+      position: fixed;
+      bottom: 10px;
+      left: max(10px, calc(50% - 205px));
+      width: min(410px, calc(100% - 20px));
+      display: flex;
+      gap: 8px
+    }
+
+    .send input {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      border: 0;
+      font-size: 16px
+    }
+
+    .login {
+      --fg: #fff;
+      text-align: left;
+      padding: 10px 24px
+    }
+
+    .login h2 {
+      margin: 30px 0 10px
+    }
+
+    .login input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 0;
+      margin: 4px 0 14px;
+      font-size: 16px
+    }
+
+    .login button {
+      width: 100%
+    }
+
+    .login .logo {
+      text-align: center;
+      font: italic 800 34px Inter, sans-serif;
+      border: 6px solid #fff;
+      border-radius: 50%;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 20px 0
+    }
+
+    ul.tr {
+      font-size: 20px;
+      line-height: 1.6
+    }
+
+    .rt {
+      opacity: .8;
+      font-size: 18px;
+      line-height: 1.7
+    }
+
+    .rt small {
+      font-size: 14px
+    }
+
+    .set a,
+    .set label {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 8px;
+      font-weight: 600
+    }
+
+    .cust label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 26px 10px;
+      font-size: 19px
+    }
+
+    .cust input[type=color] {
+      width: 56px;
+      height: 46px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      padding: 0;
+      background: none
+    }
+
+    .err {
+      color: #ffd0d0;
+      min-height: 20px
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script>
+    const $ = s => document.querySelector(s), app = $('#app');
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    const api = async (u, m = 'GET', b) => {
+      const r = await fetch('/api' + u, {method: m, headers: {'Content-Type': 'application/json'}, body: b && JSON.stringify(b)});
+      if (r.status === 401) {me = null; location.hash = '#/login'; throw 0} if (!r.ok) throw r.status; return r.json()
+    };
+    let me = null, cur = null, st = {when: 'all', pet: null, open: {}}, timer;
+
+    function theme(c) {
+      const d = c.theme_mode === 'dark', s = document.documentElement.style;
+      s.setProperty('--bg', d ? `color-mix(in srgb,${c.main_color} 28%,#111)` : c.main_color);
+      s.setProperty('--ac', c.accent_color); s.setProperty('--fg', d ? '#f4f1fa' : '#1f1b24'); s.setProperty('--card', d ? '#2b2833' : '#fff')
+    }
+    const nav = a => `<nav class=nav><a href="#/lists" class="${a == 'h' ? 'on' : ''}">Home</a><a href="#/pets" class="${a == 'p' ? 'on' : ''}">Profile</a></nav>`;
+    const av = (p, s = 64) => `<span class=av style="--c:${esc(p.color)};width:${s}px;height:${s}px">${p.photo_url ? `<img src="${esc(p.photo_url)}">` : '🐾'}</span>`;
+    const back = h => `<a class=back href="${h || 'javascript:history.back()'}">Back</a>`;
+
+    function login() {
+      theme({main_color: '#6A6FF5', accent_color: '#FFE9BD', theme_mode: 'light'});
+      app.innerHTML = `<div class=login><div class=logo>🐱🐶<span>Pet Project</span></div><h2>Sign In</h2>
+  <form id=f><label>Email</label><input name=email type=email required><label>Password</label><input name=password type=password required>
+  <div class=err id=err></div><button class=btn>Sign in</button></form></div>`;
+      $('#f').onsubmit = async e => {
+        e.preventDefault(); const f = e.target;
+        const r = await fetch('/api/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: f.email.value, password: f.password.value})});
+        if (!r.ok) return $('#err').textContent = 'Wrong email or password'; me = await r.json(); location.hash = '#/lists'; R()
+      }
+    }
+
+    async function vLists() {
+      const ls = await api('/lists');
+      app.innerHTML = `<h1 style="margin-top:50px;text-align:left;padding-left:30px">My Lists</h1><div class=card style="margin:0 20px">
+  ${ls.map(l => `<div class=row><a href="#/lists/${l.id}" style="flex:1">${esc(l.title)}</a>${l.conversation_id ? `<a class=chat-btn href="#/chat/${l.id}">💬</a>` : ''}</div>`).join('')}
+  </div><a class=fab href="#/account" style="width:auto">⚙️</a>${nav('h')}`
+    }
+
+    async function vPets() {
+      const ps = await api('/pets');
+      app.innerHTML = `<div class=grid>${ps.map(p => `<a href="#/pets/${p.id}"><div class=tile>${p.photo_url ? `<img src="${esc(p.photo_url)}">` : '🐾'}</div>${esc(p.name)}</a>`).join('')}</div>${nav('p')}`
+    }
+
+    async function vPet(id) {
+      const p = await api('/pets/' + id);
+      app.innerHTML = `${back('#/pets')}<div class=hero><div class=tile style="width:70%;margin:10px 0 0">${p.photo_url ? `<img src="${esc(p.photo_url)}">` : '🐾'}</div>
+  <h1 style="font-weight:800;margin:6px">${esc(p.name)}</h1></div><h2 style="font-weight:500;margin:6px 10px">Traits</h2>
+  <ul class=tr>${p.traits.map(t => `<li>${esc(t)}</li>`).join('')}</ul><h2 style="font-weight:500;margin:6px 10px">Routine</h2>
+  <div class=rt style="padding:0 14px">${p.routine.map(r => `<div>${esc(r.title)} <small>${esc((r.additional_info || '').replace(/\n/g, ', '))}</small></div>`).join('')}</div>${nav('p')}`
+    }
+
+    const hr = t => {const h = +t.scheduled_at.slice(11, 13), m = t.scheduled_at.slice(14, 16); return `${h % 12 || 12}${m != '00' ? ':' + m : ''} ${h < 12 ? 'AM' : 'PM'}`};
+    const part = t => {if (!t.scheduled_at) return 'day'; const h = +t.scheduled_at.slice(11, 13); return h < 12 ? 'morning' : h >= 17 ? 'evening' : 'day'};
+    const icon = t => t.is_urgent ? '⏰' : part(t) == 'evening' ? '🌙' : '☀️';
+    function drawList() {
+      const l = cur;
+      const vis = l.tasks.filter(t => (st.pet == null || t.pet_id == st.pet) && (st.when == 'all' || (st.when == 'urgent' ? t.is_urgent : part(t) == st.when)));
+      const f = (k, i, n) => `<a data-act=when data-k=${k} class="${st.when == k ? 'on' : ''}"><span>${i}</span>${n}</a>`;
+      app.innerHTML = `${back('#/lists')}<h1>${esc(l.title)}</h1>
+  <div class="bar card">${f('all', '', 'Show all').replace('<span></span>', '<span style="font-size:15px">&nbsp;</span>')}${f('urgent', '⏰', 'Urgent')}${f('morning', '☀️', 'Morning')}${f('evening', '🌙', 'Evening')}</div>
+  <div class=lay><div class=side>${l.pets.map(p => `<a data-act=pet data-id=${p.id} class="${st.pet == p.id ? 'on av' : 'av'}" style="--c:${esc(p.color)};width:56px;height:56px">${p.photo_url ? `<img src="${esc(p.photo_url)}">` : '🐾'}</a>`).join('')}</div>
+  <div class="tasks card">${vis.map(t => {
+        const o = st.open[t.id], ln = (t.additional_info || '').split('\n').filter(Boolean);
+        return `<div class="task ${t.is_completed ? 'done' : ''}"><button class="chk ${t.is_completed ? 'on' : ''}" data-act=chk data-id=${t.id}>${t.is_completed ? '✓' : ''}</button>
+    <b>${esc(t.title)}${t.scheduled_at ? ' — ' + hr(t) : ''}</b><span class=ic>${icon(t)}</span>
+    <div class=info>${o ? ln.map(x => `<div style="color:${esc(t.pet_color)}">${esc(x)}</div>`).join('') : ''}</div>
+    <a data-act=more data-id=${t.id}>${o ? 'show less' : 'show more'}</a></div>`
+      }).join('') || '<div class=task>No tasks</div>'}</div></div>
+  ${nav('h')}<a class=fab href="#/chat/${l.id}" style="right:12px;position:fixed">💬</a>`
+    }
+    async function vList(id) {cur = await api('/lists/' + id); st = {when: 'all', pet: null, open: {}}; theme(cur); drawList()}
+
+    async function vChat(id) {
+      const load = async () => {
+        const d = await api(`/lists/${id}/messages`).catch(() => null);
+        if (!d) return app.innerHTML = `${back()}<h1>No conversation yet</h1>`;
+        app.innerHTML = `${back()}<h1>${esc(d.guest)}</h1>${d.messages.map(m => `<div class="m ${m.sender_type == 'user' ? 'me' : ''}"><span class=av style="width:46px;height:46px;background:#fff">👤</span><div class=bubble>${esc(m.body)}</div></div>`).join('')}
+    <form class=send id=s><input name=b placeholder="Message" autocomplete=off><button class=btn>Send</button></form>`;
+        $('#s').onsubmit = async e => {e.preventDefault(); const b = e.target.b.value.trim(); if (!b) return; await api(`/lists/${id}/messages`, 'POST', {body: b}); load()}; scrollTo(0, document.body.scrollHeight)
+      };
+      cur = await api('/lists/' + id); theme(cur); await load(); timer = setInterval(() => {if (!$('#s')?.b.value) load()}, 8000)
+    }
+
+    function vAccount() {
+      app.innerHTML = `${back('#/lists')}<div class=hero><span class=av style="width:150px;height:150px;background:#fff;font-size:70px">👤</span>
+  <h1 style="margin:14px 0">${esc(me.display_name)}</h1></div><div class=set>
+  <label>Receive messages<input type=checkbox data-act=pref data-k=receive_messages ${me.receive_messages ? 'checked' : ''}></label>
+  <label>Notifications<input type=checkbox data-act=pref data-k=notifications ${me.notifications ? 'checked' : ''}></label>
+  <a href="#/customize">Customize theme</a><a data-act=logout>Log out</a></div>${nav('p')}`
+    }
+
+    function vCustomize() {
+      app.innerHTML = `${back('#/account')}<div class=hero style="font-size:70px">🎨</div><h1>Customize</h1><div class=cust>
+  <label>Change background<input type=color id=c1 value="${me.main_color}"></label>
+  <label>Change accent color<input type=color id=c2 value="${me.accent_color}"></label>
+  <label>Change text mode<button class=btn id=tm>${me.theme_mode == 'dark' ? '🌙' : '☀️'}</button></label></div>
+  <button class=btn id=ap style="position:fixed;bottom:14px;right:max(14px,calc(50% - 200px))">Apply</button>`;
+      let mode = me.theme_mode; const pv = () => theme({main_color: $('#c1').value, accent_color: $('#c2').value, theme_mode: mode});
+      $('#c1').oninput = $('#c2').oninput = pv; $('#tm').onclick = () => {mode = mode == 'dark' ? 'light' : 'dark'; $('#tm').textContent = mode == 'dark' ? '🌙' : '☀️'; pv()};
+      $('#ap').onclick = async () => {me = await api('/me', 'PATCH', {main_color: $('#c1').value, accent_color: $('#c2').value, theme_mode: mode}); location.hash = '#/account'}
+    }
+
+    app.onclick = async e => {
+      const a = e.target.closest('[data-act]'); if (!a || a.dataset.act == 'pref') return; const {act, id, k} = a.dataset;
+      if (act == 'when') {st.when = k; drawList()}
+      if (act == 'pet') {st.pet = st.pet == id ? null : id; drawList()}
+      if (act == 'more') {st.open[id] = !st.open[id]; drawList()}
+      if (act == 'chk') {const t = cur.tasks.find(x => x.id == id); t.is_completed = t.is_completed ? 0 : 1; drawList(); api('/tasks/' + id, 'PATCH', {is_completed: !!t.is_completed})}
+      if (act == 'logout') {await api('/logout', 'POST'); me = null; location.hash = '#/login'}
+    };
+    app.onchange = async e => {const a = e.target.closest('[data-act=pref]'); if (a) me = await api('/me', 'PATCH', {[a.dataset.k]: a.checked})};
+
+    const V = {lists: vLists, pets: vPets, pet: vPet, list: vList, chat: vChat, account: vAccount, customize: vCustomize};
+    async function R() {
+      clearInterval(timer); const [p = 'lists', id] = location.hash.slice(2).split('/');
+      if (p == 'login') return login();
+      try {if (!me) me = await api('/me');} catch (e) {return }
+      const page = p == 'pets' && id ? 'pet' : p == 'lists' && id ? 'list' : p;
+      if (!['list', 'chat'].includes(page)) theme(me);
+      try {await (V[page] || vLists)(id)} catch (e) {if (e) app.innerHTML = '<h1>Something went wrong</h1>'}
+    }
+    addEventListener('hashchange', R); R();
+  </script>
+</body>
+
+</html>

@@ -4,14 +4,19 @@ import { api, app, esc, nav } from '../app.js';
 export async function vPets() {
   const ps = await api('/pets');
   app.innerHTML = `
-    <div class=grid>
-      ${ps.map((p) => `
-        <a href="#/pets/${p.id}">
-          <div class=tile>${p.photo_url ? `<img src="${esc(p.photo_url)}">` : '🐾'}</div>
-          ${esc(p.name)}
-        </a>
-      `).join('')}
-    </div>
+    <section class="pet-page">
+      <h1 class="pet-page-title">Pets</h1>
+      <div class="grid pets-grid">
+        ${ps.map((p) => `
+          <a class="pet-card" href="#/pets/${p.id}">
+            <div class="tile pet-photo">
+              ${p.photo_url ? `<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">` : '🐾'}
+            </div>
+            <span class="pet-name">${esc(p.name)}</span>
+          </a>
+        `).join('')}
+      </div>
+    </section>
     ${nav('p')}
   `;
 }

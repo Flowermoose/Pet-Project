@@ -8,8 +8,8 @@
       "first_name": "John",
       "last_name": "Doe",
       "avatar_url": null,
-      "main_color": "#DCCBFF",
-      "accent_color": "#FFE9BD",
+      "main_color": "#99c1f1",
+      "accent_color": "#ffe9bd",
       "theme_mode": "light",
       "receive_messages": 1,
       "notifications": 1
@@ -22,7 +22,7 @@
       "name": "Pidgey",
       "species": "Cat",
       "color": "#8A3FD1",
-      "photo_url": null,
+      "photo_url": "/images/pidgey_1.png",
       "traits": [
         "Likes caves",
         "Temperamental",
@@ -35,7 +35,7 @@
       "name": "Evie",
       "species": "Dog",
       "color": "#C2610C",
-      "photo_url": null,
+      "photo_url": "/images/evie_1.png",
       "traits": [
         "Good with people and other dogs",
         "Chases cats",
@@ -48,7 +48,7 @@
       "name": "Sesame",
       "species": "Dog",
       "color": "#2E8B3A",
-      "photo_url": null,
+      "photo_url": "/images/sesame_1.png",
       "traits": [
         "Hates eating",
         "Chases squirrels"
@@ -179,6 +179,13 @@
       "sender_type": "guest",
       "body": "Happy to! Any rules for Evie and treats?",
       "sent_at": "2026-12-15 09:05:00"
+    },
+    {
+      "id": 3,
+      "list_id": 1,
+      "sender_type": "user",
+      "body": "test",
+      "sent_at": "2026-12-17T03:25:39.060Z"
     }
   ]
 }

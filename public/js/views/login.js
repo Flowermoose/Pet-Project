@@ -2,10 +2,11 @@ import { $, app, theme } from '../app.js';
 
 // Displays the login form and handles user authentication.
 export function login(onLogin) {
-  theme({ main_color: '#6A6FF5', accent_color: '#FFE9BD', theme_mode: 'light' });
+  theme({ main_color: '#686DF4', accent_color: '#FFE9BD', theme_mode: 'light' });
   app.innerHTML = `
     <div class=login>
-      <div class=logo>🐱🐶<span>Pet Project</span></div>
+<img class=logo src="/images/logo.png" alt="Pet Project"
+  style="display:block;width:100%;max-width:260px;height:auto;margin:20px auto 0;border:0;border-radius:0;aspect-ratio:auto">
       <h2>Sign In</h2>
       <form id=f>
         <label>Email</label>

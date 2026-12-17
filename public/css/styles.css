@@ -310,39 +310,55 @@ button.btn {
 }
 
 .login {
-  --fg: #fff;
-  text-align: left;
-  padding: 10px 24px
+  color: #fff;
+  padding: 24px 28px;
+  min-height: calc(100vh - 110px)
+}
+
+.login .logo {
+  display: block;
+  width: 70%;
+  max-width: 260px;
+  height: auto;
+  margin: 10px auto 28px
 }
 
 .login h2 {
-  margin: 30px 0 10px
+  margin: 0 0 14px;
+  font-size: 26px
+}
+
+.login label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px
 }
 
 .login input {
   width: 100%;
   padding: 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 0;
-  margin: 4px 0 14px;
-  font-size: 16px
+  margin: 0 0 18px;
+  font-size: 16px;
+  color: #1f1b24
+}
+
+.login input:focus {
+  outline: 3px solid var(--ac)
+}
+
+.login .err {
+  color: #ffe0e0;
+  min-height: 22px;
+  margin: -6px 0 6px;
+  font-size: 14px
 }
 
 .login button {
-  width: 100%
-}
-
-.login .logo {
-  text-align: center;
-  font: italic 800 34px Inter, sans-serif;
-  border: 6px solid #fff;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 20px 20px 0
+  width: 100%;
+  padding: 15px;
+  font-size: 17px
 }
 
 ul.tr {
@@ -389,6 +405,7 @@ ul.tr {
   color: #ffd0d0;
   min-height: 20px
 }
+
 /* Consistent typography and spacing for the Pets pages. */
 .pet-page {
   font-family: Inter, system-ui, sans-serif;
